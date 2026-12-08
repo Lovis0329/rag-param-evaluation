@@ -190,6 +190,11 @@ python src/report_143.py    # -> docs/findings_143.md
 python verify/verify_results_143.py
 ```
 
+> **注意：12 组结果已随仓库发布。** `results/raw/` 下的 CSV 是完整结果，`run_all.py` 会把 `status=ok`
+> 的题视为已完成并跳过，直接执行只会输出「已完成 143 题 / 待跑 0 题」，不会调用模型。
+> 要真正重跑，先执行 `Remove-Item results\raw\*.csv` 清空（想留备份就先复制一份），
+> 跑完用 `git checkout -- results/raw` 即可还原成仓库里的原状。
+
 调试时用 `$env:QIDS='1,21'; python src/run_group.py D0` 只跑指定题（跑完执行 `Remove-Item Env:QIDS`）。
 索引向量缓存在 `results/.cache/`，同切块配置的组共用，不会重复嵌入。
 
