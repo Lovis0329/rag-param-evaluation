@@ -1,0 +1,15 @@
+# 运行时缓存与临时产物
+results/.cache/
+logs/
+__pycache__/
+*.pyc
+
+# 调试时只跑部分题留下的残留
+results/raw/~$*
+~$*.xlsx
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+# 实测环境：Python 3.13（本机 3.13.5；CI 用 3.13.x）
+numpy>=2.0
+pandas>=2.2
+requests>=2.31
+openpyxl>=3.1
+
+# 以下仅重绘 README 图表时需要（scripts/make_charts.py），不进主依赖以保持 CI 轻量
+# matplotlib>=3.8

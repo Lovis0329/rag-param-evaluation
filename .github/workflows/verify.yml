@@ -1,0 +1,40 @@
+name: verify
+
+# 每次 push / PR 都跑一遍只读校验：
+# 测试集结构、答案锁、要点支撑，以及 12 组 × 143 行结果与汇总表的全量复算。
+# 任何一步非 0 退出即标红，防止「改了数据忘了改表」这类静默漂移。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 测试集结构自检
+        run: python verify/verify_testset_143.py
+
+      - name: 测试集严格审计
+        run: python verify/audit_testset_143.py
+
+      - name: 测试集深度审计
+        run: python verify/audit_testset_143_deep.py
+
+      - name: 结果全量核对（12 组 × 143 行）
+        run: python verify/verify_results_143.py

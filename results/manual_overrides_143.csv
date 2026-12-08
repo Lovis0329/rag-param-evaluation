@@ -1,0 +1,2 @@
+﻿group,qid,answer_correct,hallucination,reason
+C,137,0,1,把“设备封存库 6 至 11 温标度 / 35% 至 48%”说成“档案库房”，属错位编造；同题 D0 答法正确（明确“仅提及封存库”）

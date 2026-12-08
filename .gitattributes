@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# 二进制文件不做换行归一化
+*.xlsx binary
+*.png binary
